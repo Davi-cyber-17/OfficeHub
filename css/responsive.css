@@ -1,0 +1,20 @@
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .burger{display:block}
+ nav{position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 4%;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(10,42,102,.4);display:none}
+ nav.open{display:flex}nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--bg)}nav .btn{margin:14px 0 6px}
+ .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .hero-in{grid-template-columns:1fr}.stage{min-height:320px;order:-1}
+ .g3{grid-template-columns:repeat(2,1fr)}
+ .flow{grid-template-columns:1fr 1fr}.flow::before{display:none}
+}
+@media (max-width:620px){
+ section{padding:64px 0}.hero{padding-top:36px}
+ .g3,.g4,.flow,.two,.foot{grid-template-columns:1fr}
+ .sum div{grid-template-columns:1fr;gap:2px}
+ .steps{font-size:.78rem}.nav-btns .btn{min-width:0;flex:1}
+ .cta .btn{flex:1}.wa{padding:12px 14px}
+}
+
+@media (max-width:760px){header .brand .slogan{display:none}}
+@media (max-width:620px){footer .brand{flex-wrap:wrap}footer .brand .slogan{display:inline}}

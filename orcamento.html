@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitar orçamento | OfficeHub</title>
+<meta name="description" content="Explique o que precisa e receba um orçamento personalizado.">
+<meta property="og:site_name" content="OfficeHub">
+<meta property="og:title" content="Solicitar orçamento | OfficeHub">
+<meta property="og:description" content="Explique o que precisa e receba um orçamento personalizado.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/images/logo-officehub.png">
+<meta name="theme-color" content="#0a1128">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<header class="top" id="top">
+ <div class="wrap bar-in">
+  <a class="logo" href="index.html" aria-label="OfficeHub - Início"><img class="mark-img" src="assets/images/logo-simbolo.png" alt="" width="40" height="40"><span class="brand"><span data-brand>OfficeHub</span><span class="slogan" data-slogan>| Soluções Digitais</span></span></a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav id="nav" aria-label="Principal">
+   <a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="solucoes.html">Soluções</a><a href="como-funciona.html">Como funciona</a><a href="sobre.html">Sobre nós</a><a href="contato.html">Contato</a>
+   <a class="btn pri" href="orcamento.html">Solicitar orçamento</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="orcamento"><div class="wrap narrow">
+ <div class="head"><h1>Solicitar orçamento</h1><p>Leva poucos minutos. Você confere tudo antes de confirmar.</p></div>
+ <div class="panel">
+ <form id="quoteForm" novalidate action="php/orcamento.php" method="post" enctype="multipart/form-data">
+  <ol class="steps" id="steps"><li class="on">Seus dados</li><li>Seu projeto</li><li>Revisão</li></ol>
+  <div class="prog"><i id="bar"></i></div>
+
+  <fieldset data-step="1"><legend>Seus dados</legend>
+   <div class="field" data-field="nome"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required><span class="err" role="alert"></span></div>
+   <div class="field" data-field="email"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" role="alert"></span></div>
+   <div class="field" data-field="telefone"><label for="tel">Telefone / WhatsApp</label><input id="tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required><span class="err" role="alert"></span></div>
+   <div class="field"><label for="empresa">Nome da empresa <small>(opcional)</small></label><input id="empresa" name="empresa" autocomplete="organization"></div>
+  </fieldset>
+
+  <fieldset data-step="2" hidden><legend>Seu projeto</legend>
+   <div class="field" data-field="ferramentas"><label id="lt">Qual ferramenta Microsoft deseja utilizar? <small>(pode marcar várias)</small></label>
+    <div class="chips" id="toolList" role="group" aria-labelledby="lt"></div>
+    <div class="chips"><label class="chip alt"><input type="checkbox" id="unsure" name="orientacao" value="sim"><span>Não sei qual ferramenta utilizar. Preciso de orientação.</span></label></div>
+    <span class="err" role="alert"></span></div>
+   <div class="field"><label id="ls">Qual serviço deseja contratar? <small>(opcional)</small></label><div id="svcList" aria-labelledby="ls"></div></div>
+   <div class="field" data-field="objetivo"><label for="objetivo">Qual é o objetivo do projeto?</label>
+    <select id="objetivo" name="objetivo" required><option value="">Escolha uma opção</option><option>Organizar e controlar informações</option><option>Automatizar tarefas repetitivas</option><option>Apresentar ideias ou resultados</option><option>Acompanhar resultados e indicadores</option><option>Padronizar documentos</option><option>Outro objetivo</option></select><span class="err" role="alert"></span></div>
+   <div class="field" data-field="descricao"><label for="descricao">Descreva detalhadamente o que precisa</label><textarea id="descricao" name="descricao" rows="5" placeholder="Conte com suas palavras. Não precisa usar termos técnicos." required></textarea><span class="err" role="alert"></span></div>
+   <div class="field" data-field="arquivos"><label for="arquivos">Possui algum arquivo de referência? <small>(opcional)</small></label><input id="arquivos" name="arquivos[]" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx"><small class="hint">Até 5 arquivos de 10 MB. Os arquivos não são enviados pelo site: depois do envio pelo WhatsApp, você pode anexá-los na conversa.</small><ul class="files" id="fileNames"></ul><span class="err" role="alert"></span></div>
+   <div class="two">
+    <div class="field" data-field="prazo"><label for="prazo">Qual é o prazo desejado?</label><select id="prazo" name="prazo" required><option value="">Escolha uma opção</option><option>O quanto antes</option><option>Em até 1 semana</option><option>Em até 2 semanas</option><option>Em até 1 mês</option><option>Sem pressa</option></select><span class="err" role="alert"></span></div>
+    <div class="field"><label for="faixa">Faixa de investimento <small>(opcional)</small></label><select id="faixa" name="faixa"><option value="">Prefiro definir no orçamento</option><option>Até R$ 300</option><option>De R$ 300 a R$ 800</option><option>De R$ 800 a R$ 2.000</option><option>Acima de R$ 2.000</option></select></div>
+   </div>
+  </fieldset>
+
+  <fieldset data-step="3" hidden><legend>Confira sua solicitação</legend><dl class="sum" id="summary"></dl><p class="err" id="sendErr" role="alert"></p></fieldset>
+
+  <div class="nav-btns"><button type="button" class="btn ghost" id="prev" hidden>Voltar</button><button type="button" class="btn pri" id="next">Continuar</button><button type="submit" class="btn pri" id="send" hidden>Confirmar solicitação</button></div>
+ </form>
+ <div id="done" hidden tabindex="-1"></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+ <div><a class="logo" href="index.html"><img class="mark-img" src="assets/images/logo-simbolo.png" alt="" width="40" height="40"><span class="brand"><span data-brand>OfficeHub</span><span class="slogan" data-slogan>| Soluções Digitais</span></span></a><p>Soluções sob medida com Microsoft 365: planilhas, documentos, apresentações, dashboards e automações.</p></div>
+ <div><h3>Navegação</h3><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="solucoes.html">Soluções</a><a href="como-funciona.html">Como funciona</a><a href="portfolio.html">Portfólio</a><a href="faq.html">Perguntas frequentes</a></div>
+ <div><h3>Serviços</h3><button data-quote data-tool="excel">Excel</button><button data-quote data-tool="word">Word</button><button data-quote data-tool="powerpoint">PowerPoint</button><button data-quote data-tool="powerbi">Power BI</button><button data-quote data-tool="automate">Automações</button></div>
+ <div><h3>Contato</h3><div id="footContact"></div><button data-legal="privacidade">Política de privacidade</button><button data-legal="termos">Termos de uso</button></div>
+ <p class="copy">© <span id="yr"></span> <span data-brand>OfficeHub</span>. Empresa independente, sem vínculo com a Microsoft. Microsoft 365, Excel, Word, PowerPoint, Power BI, Access, Outlook, OneNote, OneDrive, Forms e Power Automate são marcas da Microsoft Corporation.</p>
+</div></footer>
+
+<a class="float wa" id="waFloat" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+<button class="float up" id="toTop" aria-label="Voltar ao topo" hidden>↑</button>
+<dialog id="modal"><button class="x" aria-label="Fechar">×</button><div id="modalBody"></div></dialog>
+
+<script src="js/main.js"></script>
+<script src="js/orcamento.js"></script>
+<script src="js/effects.js"></script>
+</body>
+</html>
